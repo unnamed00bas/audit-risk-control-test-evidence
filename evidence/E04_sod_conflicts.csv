@@ -1,4 +1,4 @@
-record_id,object,attribute,expected,observed,exception
+record_id,object,attribute,expected,observed,deviation
 R04-001,Учетная запись 1,число конфликтующих ролей,0,соответствует,no
 R04-002,Учетная запись 2,число конфликтующих ролей,0,соответствует,no
 R04-003,Учетная запись 3,число конфликтующих ролей,0,соответствует,no

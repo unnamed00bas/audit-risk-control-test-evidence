@@ -1,4 +1,4 @@
-record_id,object,attribute,expected,observed,exception
+record_id,object,attribute,expected,observed,deviation
 R10-001,Изменение 1,план отката в заявке,есть,соответствует,no
 R10-002,Изменение 2,план отката в заявке,есть,соответствует,no
 R10-003,Изменение 3,план отката в заявке,есть,соответствует,no

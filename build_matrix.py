@@ -3,9 +3,9 @@
 Проверки целостности:
 1. У каждого риска есть контроль, процедура теста и файл свидетельства.
 2. Файл свидетельства существует и содержит столько записей, сколько указано в выборке.
-3. Число отклонений в свидетельстве равно exceptions_count, а результат в матрице
+3. Число отклонений в свидетельстве равно deviations_count, а результат в матрице
    согласуется с числом отклонений.
-Результат: matrix_report.md (сводка по областям и список исключений).
+Результат: matrix_report.md (сводка по областям и список отклонений).
 """
 import csv
 import sys
@@ -39,13 +39,13 @@ def validate(rows, root=ROOT):
         data = read_evidence(ev)
         if len(data) != int(r["sample_size"]):
             problems.append(f"{r['id']}: в свидетельстве {len(data)} записей, в выборке {r['sample_size']}")
-        found = sum(1 for d in data if d["exception"] == "yes")
-        if found != int(r["exceptions_count"]):
-            problems.append(f"{r['id']}: отклонений в свидетельстве {found}, в матрице {r['exceptions_count']}")
-        if (found > 0) != (r["result"] == "Исключение"):
+        found = sum(1 for d in data if d["deviation"] == "yes")
+        if found != int(r["deviations_count"]):
+            problems.append(f"{r['id']}: отклонений в свидетельстве {found}, в матрице {r['deviations_count']}")
+        if (found > 0) != (r["result"] == "Отклонение"):
             problems.append(f"{r['id']}: результат '{r['result']}' не согласуется с числом отклонений {found}")
-        if found > 0 and not r["exception_note"].strip():
-            problems.append(f"{r['id']}: для исключения не описана суть отклонения")
+        if found > 0 and not r["deviation_note"].strip():
+            problems.append(f"{r['id']}: для отклонения не описана суть отклонения")
     return problems
 
 
@@ -58,19 +58,19 @@ def summary(rows):
 
 def render(rows):
     lines = ["# Отчет по матрице контролей", "", "## Сводка по областям", "",
-             "| Область | Контролей | Без исключений | Исключений |", "|---|---|---|---|"]
+             "| Область | Контролей | Без отклонений | Отклонений |", "|---|---|---|---|"]
     for domain, c in summary(rows).items():
         total = sum(c.values())
-        lines.append(f"| {domain} | {total} | {c['Без исключений']} | {c['Исключение']} |")
+        lines.append(f"| {domain} | {total} | {c['Без отклонений']} | {c['Отклонение']} |")
     total = len(rows)
-    exc = sum(1 for r in rows if r["result"] == "Исключение")
-    lines += ["", f"Всего контролей: {total}. С исключениями: {exc}. Доля исключений: {exc / total:.0%}.", "",
-              "## Исключения", "",
+    exc = sum(1 for r in rows if r["result"] == "Отклонение")
+    lines += ["", f"Всего контролей: {total}. С отклонениями: {exc}. Доля отклонений: {exc / total:.0%}.", "",
+              "## Отклонения", "",
               "| Риск | Контроль | Что выявлено | Отклонений | Свидетельство |", "|---|---|---|---|---|"]
     for r in rows:
-        if r["result"] == "Исключение":
-            lines.append(f"| {r['id']} {r['risk']} | {r['control']} | {r['exception_note']} | "
-                         f"{r['exceptions_count']} из {r['sample_size']} | {r['evidence_file']} |")
+        if r["result"] == "Отклонение":
+            lines.append(f"| {r['id']} {r['risk']} | {r['control']} | {r['deviation_note']} | "
+                         f"{r['deviations_count']} из {r['sample_size']} | {r['evidence_file']} |")
     return "\n".join(lines) + "\n"
 
 

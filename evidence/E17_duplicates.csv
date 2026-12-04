@@ -1,4 +1,4 @@
-record_id,object,attribute,expected,observed,exception
+record_id,object,attribute,expected,observed,deviation
 R17-001,Платеж 1,дубль по контрагенту/сумме/дате,нет,соответствует,no
 R17-002,Платеж 2,дубль по контрагенту/сумме/дате,нет,соответствует,no
 R17-003,Платеж 3,дубль по контрагенту/сумме/дате,нет,соответствует,no

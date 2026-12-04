@@ -1,4 +1,4 @@
-record_id,object,attribute,expected,observed,exception
+record_id,object,attribute,expected,observed,deviation
 R16-001,Платеж 1,сумма относительно лимита роли,не выше лимита,соответствует,no
 R16-002,Платеж 2,сумма относительно лимита роли,не выше лимита,соответствует,no
 R16-003,Платеж 3,сумма относительно лимита роли,не выше лимита,соответствует,no

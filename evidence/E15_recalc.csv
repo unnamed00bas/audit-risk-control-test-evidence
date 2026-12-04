@@ -1,4 +1,4 @@
-record_id,object,attribute,expected,observed,exception
+record_id,object,attribute,expected,observed,deviation
 R15-001,Начисление 1,расхождение при пересчете,0,соответствует,no
 R15-002,Начисление 2,расхождение при пересчете,0,соответствует,no
 R15-003,Начисление 3,расхождение при пересчете,0,соответствует,no

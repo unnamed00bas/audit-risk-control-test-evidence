@@ -1,4 +1,4 @@
-record_id,object,attribute,expected,observed,exception
+record_id,object,attribute,expected,observed,deviation
 R08-001,Изменение 1,автор равен исполнителю переноса,нет,соответствует,no
 R08-002,Изменение 2,автор равен исполнителю переноса,нет,соответствует,no
 R08-003,Изменение 3,автор равен исполнителю переноса,нет,соответствует,no

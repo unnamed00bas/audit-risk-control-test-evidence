@@ -1,4 +1,4 @@
-record_id,object,attribute,expected,observed,exception
+record_id,object,attribute,expected,observed,deviation
 R13-001,Инцидент 1,решен в срок,да,отклонение от ожидаемого,yes
 R13-002,Инцидент 2,решен в срок,да,соответствует,no
 R13-003,Инцидент 3,решен в срок,да,отклонение от ожидаемого,yes

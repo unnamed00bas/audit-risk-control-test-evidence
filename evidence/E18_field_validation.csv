@@ -1,4 +1,4 @@
-record_id,object,attribute,expected,observed,exception
+record_id,object,attribute,expected,observed,deviation
 R18-001,Поле формы 1,негативный тест отклонен системой,да,соответствует,no
 R18-002,Поле формы 2,негативный тест отклонен системой,да,соответствует,no
 R18-003,Поле формы 3,негативный тест отклонен системой,да,соответствует,no

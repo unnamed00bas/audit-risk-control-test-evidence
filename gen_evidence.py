@@ -1,8 +1,8 @@
 """Формирует синтетические файлы свидетельств в папке evidence по параметрам matrix.csv.
 
 Данные полностью вымышленные. Генерация детерминированная: повторный запуск дает те же файлы.
-Каждая строка свидетельства описывает одну проверенную запись. Колонка exception показывает,
-выявлено ли отклонение. Число отклонений берется из matrix.csv (exceptions_count).
+Каждая строка свидетельства описывает одну проверенную запись. Колонка deviation показывает,
+выявлено ли отклонение. Число отклонений берется из matrix.csv (deviations_count).
 """
 import csv
 import random
@@ -39,14 +39,14 @@ def main():
     for row in rows:
         rid = row["id"]
         n = int(row["sample_size"])
-        k = int(row["exceptions_count"])
+        k = int(row["deviations_count"])
         label, attr, expected = RECORD_LABELS[rid]
         rnd = random.Random(int(rid[1:]) * 1009)
         bad = set(rnd.sample(range(1, n + 1), k)) if k else set()
         path = ROOT / row["evidence_file"]
         with open(path, "w", encoding="utf-8", newline="") as out:
             w = csv.writer(out)
-            w.writerow(["record_id", "object", "attribute", "expected", "observed", "exception"])
+            w.writerow(["record_id", "object", "attribute", "expected", "observed", "deviation"])
             for i in range(1, n + 1):
                 is_bad = i in bad
                 w.writerow([f"{rid}-{i:03d}", f"{label} {i}", attr, expected,
